@@ -20,6 +20,10 @@ How do you deal with or store infinite number of features? **Support vector mach
 
 ## Unsupervised Learning
 
+Make predictions without knowing the "right answer" to train the algorithm. Given a set of unlabeled data, can you find some sort of structure in it? E.g., clustering algorithms.
+
+Another example is the Cocktail Party Problem. Given audio from 2 microphones, isolate what each individual in a recording is saying. Cool thing about this problem is the learning algorithm can be written in one line of [Octave.](https://www.gnu.org/software/octave/)
+
 # Model and Cost Function
 
 # Parameter Learning
