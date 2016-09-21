@@ -40,6 +40,26 @@ Linear variable with one variable, aka univariate:
 
 h_theta(x) = theta_0 + theta_1 * x = h(x)
 
+## Cost function
+
+theta_0 and theta_1 are parameters. We have to choose them such that h_theta(x) is close to y for our training examples (x,y).
+
+Find the values of theta_0 and theta_1 such that the following is minimized:
+
+(1/2m) * sum from i -> m of (h(x^(i)) - y^(i))^2 = J(theta_0, theta_1)
+
+This is called a cost function, specifically squared error cost function. Squared error is used in most linear regression problems.
+
+## Cost Function: Intuition 1
+
+The cost function looks at the hypothesis and measures the errors (difference between hypothesis and each training data point). Bigger errors are penalized more than smaller errors, hence the squares.
+
+J(theta_1) is a parabola-that-opens-upward, always positive. We want to choose the value of theta_1 that is at the minimum of that parabola.
+
+## Cost Function: Intuition 2
+
+
+
 # Parameter Learning
 
 # Linear Algebra Review
