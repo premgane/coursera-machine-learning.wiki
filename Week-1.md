@@ -121,5 +121,3 @@ The cost function for linear regression will always be bowl-shaped, also known a
 Batch gradient descent means at each step, we're looking at all input training examples. This is what we are doing. This is opposed to online gradient descent, where we don't get to look at all the training examples at each iteration.
 
 Normal Equation Method (from linear algebra) can simply solve for the minimum of the cost function rather than iteratively converging on it. However, it does not scale as well as iteratively descending the gradient.
-
-# Linear Algebra Review
