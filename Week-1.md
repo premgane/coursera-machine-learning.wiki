@@ -26,6 +26,20 @@ Another example is the Cocktail Party Problem. Given audio from 2 microphones, i
 
 # Model and Cost Function
 
+## Model representation
+
+m = number of training examples
+x = input variable / features
+y = output variable / target variable
+
+x^(i) = i-th training example
+
+Training set gets fed into learning algo. Learning algo outputs a hypothesis, h. h is a function that maps from x's to y's.
+
+Linear variable with one variable, aka univariate:
+
+h_theta(x) = theta_0 + theta_1 * x = h(x)
+
 # Parameter Learning
 
 # Linear Algebra Review
