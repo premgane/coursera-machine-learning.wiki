@@ -72,11 +72,13 @@ If you throw in absolute value, then you get a non-differentiable function. If y
 
 The cost function looks at the hypothesis and measures the errors (difference between hypothesis and each training data point). Bigger errors are penalized more than smaller errors, hence the squares.
 
-J(theta_1) is a parabola-that-opens-upward, always positive. We want to choose the value of theta_1 that is at the minimum of that parabola.
+Let's ignore theta_0 for now. J(theta_1) is a parabola-that-opens-upward, always positive. We want to choose the value of theta_1 that is at the minimum of that parabola.
 
 ## Cost Function: Intuition 2
 
+Contour plots/figures are a representation of a 3D surface in 2D space.
 
+We can use a contour plot to represent the error J given theta_0 and theta_1. J(theta_0, theta_1) is kind of a 3D parabola, like a bowl. Minimizing the cost function is trying to find the bottom of this bowl.
 
 # Parameter Learning
 
