@@ -80,6 +80,46 @@ Contour plots/figures are a representation of a 3D surface in 2D space.
 
 We can use a contour plot to represent the error J given theta_0 and theta_1. J(theta_0, theta_1) is kind of a 3D parabola, like a bowl. Minimizing the cost function is trying to find the bottom of this bowl.
 
+Our goal is to come up with an algorithm that efficiently finds the bottom of the bowl.
+
 # Parameter Learning
+
+Parameter learning is to find the optimal parameters theta_0, theta_1, etc such that J(theta_0, ..., theta_n) is minimized.
+
+## Gradient descent for theta_0 and theta_1
+
+Initialize theta_0 and theta_1 to some values. We start at some point on the surface of the J function. Then, iteratively take small steps in the direction that would take you the most downhill.
+
+### Algorithm
+
+For j = 0 and j = 1:
+
+theta_j := theta_j - alpha * [partial derivative w.r.t. theta_j of J(theta_0, theta_1)]
+
+alpha is the learning rate. Controls how big a step we take.
+
+We want to **simultaneously update** theta_0 and theta_1. This means: we use the old value of theta_0 and theta_1 to find the new values of theta_0 and theta_1. Then, we use these new values to do our next iteration. Don't, for example, use the new theta_0 and the old theta_1 to find the new theta_1.
+
+## Gradient Descent Intuition
+
+The derivative term looks at the slope of the tangent that touches J at point theta_j. If the slope is positive, we move to the left (alpha has a minus sign in front of it). This pulls us down the curve of J to get closer to the minimum.
+
+The same applies for a negative tangent slope. We move to the right because we're in the left half of the parabola of J.
+
+Alpha determines the size of the step we take toward the minimum. If alpha is too small, we need to take a lot of steps. If alpha is too large, we'll take a huge step if we're close to the minimum, and we'll overshoot the minimum. We might not converge at the minimum, and we may even diverge and move away from the minimum.
+
+If the tangent is 0, then we're already at a local minimum. Then, theta_j will not update to a new value at this iteration.
+
+Gradient descent can converge to a local minimum even with alpha fixed across all iterations. This is because J is curved, and its tangent's slope will become shallower and shallower. The derivative term will keep getting smaller, and we'll take smaller and smaller steps anyway.
+
+## Gradient Descent for Linear Regression
+
+We need to find the partial derivative term for linear regression's cost function J(theta_0, theta_1). We need to do this for both the theta_0 case and theta_1 case. For this class, no need to do the actual derivative -- we're just given the derivative.
+
+The cost function for linear regression will always be bowl-shaped, also known as a convex function. This means there will only be one minimum.
+
+Batch gradient descent means at each step, we're looking at all input training examples. This is what we are doing. This is opposed to online gradient descent, where we don't get to look at all the training examples at each iteration.
+
+Normal Equation Method (from linear algebra) can simply solve for the minimum of the cost function rather than iteratively converging on it. However, it does not scale as well as iteratively descending the gradient.
 
 # Linear Algebra Review
