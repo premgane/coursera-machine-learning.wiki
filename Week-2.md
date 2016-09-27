@@ -35,3 +35,5 @@ theta_j = theta_j - alpha*(partial derivative w.r.t. theta_j)*J(theta)
 where alpha is the learning rate. You get:
 
 theta_j = theta_j - alpha * (1/m) * sum from i=1 to m (h_theta(x^(i)) - y^(i)) * x^(i)_j)
+
+where m is the number of training examples. See [Week 1](Week-1) for explanation of the single-variable case.
