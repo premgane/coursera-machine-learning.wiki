@@ -37,3 +37,43 @@ where alpha is the learning rate. You get:
 theta_j = theta_j - alpha * (1/m) * sum from i=1 to m (h_theta(x^(i)) - y^(i)) * x^(i)_j)
 
 where m is the number of training examples. See [Week 1](Week-1) for explanation of the single-variable case.
+
+## Practical Trick 1: Feature Scaling
+
+Make sure the features are on a similar scale. 
+
+E.g., let's say x_1 is the size of a house in square feet. Let's say x_2 is the number of bedrooms. The contour diagram could be very skinny, and gradient descent will meander back and forth and take a long time to converge. We prefer to have a contour diagram that's much closer to a circle.
+
+Try to get all features to be between -1 and 1, or something close to that, within an order of magnitude. It's just an approximate way of making gradient descent work better.
+
+**Mean normalization**: Replace x_i with (x_i - mu_i)/s_i to make features have approx 0 mean and a range of around 1. Mu is the mean value of the feature, and s is either the range or standard deviation of the feature, depending on what's easily available to us.
+
+## Practical Trick 2: Learning Rate
+
+This trick is about the learning rate, alpha. How do we choose it?
+
+First, you need to be able to debug gradient descent. You can plot the value of J(theta) for number of iterations. If gradient descent is working properly, J(theta) should decrease after each iteration. After a number of iterations, J(theta) will stop decreasing much.
+
+You can declare that we have converged after gradient descent stops changing by some small number. But this number is hard to choose, so just plot out the J(theta) after each iteration.
+
+If J(theta) increases, or fluctuates, then your alpha is probably too large.
+
+If the convergence is very slow, alpha might be too small. It could also be some large, though.
+
+Try running gradient descent with a bunch of different values. Two within each order of magnitude:
+
+0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, etc.
+
+If you see one value that's too small, and one value that's too large, then you've found your proper alpha.
+
+## Features and Polynomial Regression
+
+When given a list of features, you could create a new feature by yourself using other features. E.g., if you're given the width of a house and its length, you can multiply them to get the area of the house. This might be a better predictor of the price of the house. But an x^2 feature is a parabola, but we don't expect the price of the house to drop after we reach the global max of the parabola. So it's more likely to be a cubic function instead, so we need a x^3 feature.
+
+You can do this with a simple modification to linear regression.
+
+In this case, you add a new feature, which is determined by x^2. Then add another feature, which is x^3. Instead of x^3, you could even do sqrt(x) if you think that's a better predictor.
+
+When you do this, feature scaling and mean normalization become much more important. Your transformations of the data will cause different features to have wildly different means and ranges.
+
+Later in the course, we will encounter some algorithms that can help us choose what features to use.
