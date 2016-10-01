@@ -106,6 +106,15 @@ When using Normal Equation, feature scaling is not necessary.
 
 ## Advantages & Disadvantages
 
-Gradient descent: need to choose learning rate alpha. Need many iterations. Works even when n is large.
+Gradient descent: need to choose learning rate alpha. Need many iterations. Works even when n is large. Works on more sophisticated things than linear regression.
 
 Normal equation: Slow if n (number of features) is very large because (X-transpose * X)^-1 takes O(n^3) time. A large n is around 10000.
+
+# Normal Equation Non-Invertibility
+
+What if (X-transpose * X) is non-invertible? (btw Octave will do the right thing if you use `pinv`, which is pseudoinverse.)
+
+This could happen in 2 cases:
+
+- Redundant features (one feature is linearly dependent on another). E.g., one feature is size in feet, and another is size in meters. Delete one of these features to solve the issue.
+- Too many features (m <= n). Delete some features or use "regularization" (discussed later).
