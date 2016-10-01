@@ -77,3 +77,13 @@ In this case, you add a new feature, which is determined by x^2. Then add anothe
 When you do this, feature scaling and mean normalization become much more important. Your transformations of the data will cause different features to have wildly different means and ranges.
 
 Later in the course, we will encounter some algorithms that can help us choose what features to use.
+
+# Normal Equation
+
+Gradient descent is iterative. Normal equation is a method to solve for theta analytically.
+
+If theta were a scalar, you'd minimize it by taking the derivative of J(theta), setting it to 0, and solve for theta. Since it's a vector, take the partial derivative of the cost function J(theta) with respect to each element of theta and set them to 0 and solve.
+
+theta = (X-transpose * X)^-1 * X-transpose * y
+
+All the examples X would be an m by (n+1) matrix and y would be an m-dimensional column vector. (n+1) is because we use theta_0 = 1 for all x-vectors. The matrix X is also called the "design matrix". Take each column vector of training value x, transpose it, and make it a row of X.
