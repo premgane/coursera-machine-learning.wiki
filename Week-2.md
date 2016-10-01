@@ -80,10 +80,32 @@ Later in the course, we will encounter some algorithms that can help us choose w
 
 # Normal Equation
 
+theta = (X-transpose * X)^-1 * X-transpose * y
+
 Gradient descent is iterative. Normal equation is a method to solve for theta analytically.
 
 If theta were a scalar, you'd minimize it by taking the derivative of J(theta), setting it to 0, and solve for theta. Since it's a vector, take the partial derivative of the cost function J(theta) with respect to each element of theta and set them to 0 and solve.
 
+All the examples X would be an m by (n+1) matrix and y would be an m-dimensional column vector. (n+1) is because we use theta_0 = 1 for all x-vectors. The matrix X is also called the "design matrix". Take each column vector of training value x, transpose it, and make it a row of X.
+
+## Breakdown of the Normal Equation
+
+For reference, this is the Normal Equation:
+
 theta = (X-transpose * X)^-1 * X-transpose * y
 
-All the examples X would be an m by (n+1) matrix and y would be an m-dimensional column vector. (n+1) is because we use theta_0 = 1 for all x-vectors. The matrix X is also called the "design matrix". Take each column vector of training value x, transpose it, and make it a row of X.
+```octave
+pinv(X'*X) * X' * y
+```
+
+(X-transpose * X)^-1 is the inverse of matrix X-transpose * X.
+
+## Feature scaling
+
+When using Normal Equation, feature scaling is not necessary.
+
+## Advantages & Disadvantages
+
+Gradient descent: need to choose learning rate alpha. Need many iterations. Works even when n is large.
+
+Normal equation: Slow if n (number of features) is very large because (X-transpose * X)^-1 takes O(n^3) time. A large n is around 10000.
