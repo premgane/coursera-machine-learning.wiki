@@ -45,3 +45,34 @@ The place on the graph that the line crosses 0.5 is the point where everything t
 From the definition of g(z), we can figure out that **we'll predict y=1 when theta_transpose * x >= 0**.
 
 The **decision boundary** is the line described by the equation **theta_transpose * x = 0**. It divides the region where y=0 from the region where y=1.
+
+The decision boundary is independent of the dataset. We can learn a decision boundary from the dataset, but make the distinction that the decision boundary exists there in the space even if there's no data.
+
+## Non-linear decision boundaries
+
+We can get non-linear decision boundaries by having polynomial terms in the hypothesis. For example, you'd have theta_0 + theta_1 * x_1 + theta_2 * x_2 + theta_3 * x_1^2 + theta_4 * x_2^2. This can allow you to have a circle as a decision boundary if theta turns out to be [1, 0, 0, -1, -1]. theta_transpose * x would be 0 = 1 - x_1^2 - x_2^2.
+
+# Cost function
+
+The linear regression cost function (sum of squared errors) doesn't work here because it would be non-convex here. This means J(theta) would have many local minima and it won't be bowl-shaped.
+
+We need to come up with a different cost function J(theta) that is convex:
+
+Cost(h(x), y) = {
+
+-log(h(x)) if y = 1
+
+-log(1 - h(x)) if y = 0
+
+}
+
+With this cost function:
+
+
+#### When y = 1
+
+cost = 0 if y = 1 and h(x) = 1. As h(x) approaches 0, the limit of Cost goes to infinity.
+
+#### When y = 0
+
+cost = 0 if y = 0 and h(x) = 0. As h(x) approaches 1, the limit of Cost goes up to infinity.
