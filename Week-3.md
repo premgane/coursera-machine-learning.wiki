@@ -76,3 +76,6 @@ cost = 0 if y = 1 and h(x) = 1. As h(x) approaches 0, the limit of Cost goes to 
 #### When y = 0
 
 cost = 0 if y = 0 and h(x) = 0. As h(x) approaches 1, the limit of Cost goes up to infinity.
+
+# Simplified Cost Function and Gradient Descent
+
