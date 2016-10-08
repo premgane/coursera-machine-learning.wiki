@@ -79,3 +79,8 @@ cost = 0 if y = 0 and h(x) = 0. As h(x) approaches 1, the limit of Cost goes up 
 
 # Simplified Cost Function and Gradient Descent
 
+Because y is either 0 or 1, we can combine the two cases of the cost function:
+
+Cost(h(x), y) = -y log(h(x)) - (1-y) log(1 - h(x))
+
+If you plug in 0 for y, the first term disappears. If you plug in 1, the second term disappears. This is a simpler, more elegant way of writing the cost function.
