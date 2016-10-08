@@ -162,3 +162,10 @@ We can actually do this for all parameters by adding a term to the cost function
 J(theta) = (1/2m) * [ sum of i=1 to m of ( (h(x^(i)) - y^(i))^2 ) + ( lambda * sum of j=1 to n of theta_j^2 ) ]
 
 This regularized cost function will ensure that we strike the right balance of finding the right parameters to minimize the mean squared error (first term) vs. minimize the values of the parameters themselves (second term).
+
+If the lambda is too large, we'll underfit because we'll prioritize minimizing the parameters much more than we prioritize minimizing the mean squared error. We'll just end up with a horizontal line, which will be the value of theta_0.
+
+It is possible to have an algo pick lambda for us.
+
+# Regularization: Linear Regression
+
