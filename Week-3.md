@@ -136,3 +136,29 @@ One-vs-all takes a 3-class classification problem and treats it as 3 different 1
 h^(i)_theta(x)
 
 where i stands for which class we are interested in as the positive class. To make a prediction, run all 3 classifiers and pick the one with the highest confidence that y=i where i is the label of the class.
+
+# Overfitting
+
+Linear and logistic regression might fall prey to overfitting.
+
+Underfitting is synonymous with "high bias", and it means it's a poor fit for the data.
+
+When you have too many parameters (theta is too long of a vector), your decision boundary or linear regression line might be too trying too hard to fit to the training set. The linear regression line might touch every single training example by being really wiggly. It doesn't **generalize** well to test data.
+
+## How do we address the problem of overfitting?
+
+Sometimes, we might have a lot of features that we believe is important.
+
+1. Reduce number of features. We could manually look through the features and make decisions on which to keep. Or, use a model selection algo that can make these decisions for us.
+
+2. Regularization. Keep all the features, but reduce the magnitude/values of the parameters. This works well when we have a lot of features that all contribute a bit to the prediction task.
+
+# Regularization: Cost function
+
+Let's say we have theta_0, 1, 2, 3, and 4. Let's penalize theta_3 and theta_4 in the cost function by adding terms at the end to multiply theta_3 and theta_4 by 1000. So when calculating the cost of any given theta, it will shy away from having large theta_3 and 4, so we minimize those parameters.
+
+We can actually do this for all parameters by adding a term to the cost function J(theta):
+
+J(theta) = (1/2m) * [ sum of i=1 to m of ( (h(x^(i)) - y^(i))^2 ) + ( lambda * sum of j=1 to n of theta_j^2 ) ]
+
+This regularized cost function will ensure that we strike the right balance of finding the right parameters to minimize the mean squared error (first term) vs. minimize the values of the parameters themselves (second term).
