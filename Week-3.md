@@ -110,3 +110,27 @@ With the partial deriviative plugged in, it's cosmetically identical to linear r
 theta_j := theta_j - alpha * sum from i=1 to m of (h(x^(i)) - y^(i)) * x_j^(i)
 
 However, remember that h(x) is now really g(h(x)), which means the sigmoid function is applied to linear regression's h(x).
+
+h(x) = 1 / (1 + e^(-theta_transpose * x))
+
+### Feature scaling
+
+Feature scaling also works for logistic regression.
+
+# Advanced optimization
+
+Gradient descent is not the only algo we can use. Conjugate gradient, BFGS, and L-BFGS are alternatives. All we need to do is provide functions to compute J(theta) and partial derivative of J(theta) w.r.t. theta.
+
+The other ones have some advantages: no need to manually pick alpha, usually faster than gradient descent.
+
+You can also use these for linear regression.
+
+# Multiclass classification: one-vs-all
+
+You can use logistic regression for multiclass classification. Multiclass, for example, is trying to classify not just y=1 vs y=0, but including y=2 and y=4 as well.
+
+One-vs-all takes a 3-class classification problem and treats it as 3 different 1-class classification problems. So you end up with 3 different h_theta(x), which we denote as:
+
+h^(i)_theta(x)
+
+where i stands for which class we are interested in as the positive class. To make a prediction, run all 3 classifiers and pick the one with the highest confidence that y=i where i is the label of the class.
