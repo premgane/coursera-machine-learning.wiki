@@ -28,6 +28,8 @@ h_theta(x) = 1 / (1 + e^(-theta_transpose*x))
 
 Sigmoid function asymptotes at 0 on the left side and 1 on the right side.
 
+The way our logistic function g behaves is that when its input is greater than or equal to zero, its output is greater than or equal to 0.5.
+
 ## Interpretation of the hypothesis output
 
 h_theta(x) is the estimated probability that y=1 on input x.
