@@ -84,3 +84,29 @@ Because y is either 0 or 1, we can combine the two cases of the cost function:
 Cost(h(x), y) = -y log(h(x)) - (1-y) log(1 - h(x))
 
 If you plug in 0 for y, the first term disappears. If you plug in 1, the second term disappears. This is a simpler, more elegant way of writing the cost function.
+
+This cost function is derived from Maximum Likelihood Estimation.
+
+To fit parameters theta, we need to find the theta that minimizes J(theta).
+
+To make a prediction given a new x, we just plug it into h(x), which is the sigmoid function. The output will be the probability that y=1 given x and theta.
+
+## Gradient descent
+
+We want min_theta J(theta), so we simultaneously update theta_j for all j.
+
+The update rule looks identical to linear regression, except h(x) is now the sigmoid function.
+
+So the non-vectorized cost function J(theta) we'll use for gradient descent is:
+
+-(1/m) * sum from i=1 to m of: y^(i) log(x^(i)) + (1-y^(i)) log(1 - h(x^(i)))
+
+To get the minimum of J(theta) we will plug the partial derivative of J(theta) and plug it into our generic update rule
+
+theta_j := alpha * Partial deriv w.r.t theta_j of J(theta)
+
+With the partial deriviative plugged in, it's cosmetically identical to linear regression:
+
+theta_j := theta_j - alpha * sum from i=1 to m of (h(x^(i)) - y^(i)) * x_j^(i)
+
+However, remember that h(x) is now really g(h(x)), which means the sigmoid function is applied to linear regression's h(x).
