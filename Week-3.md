@@ -169,3 +169,34 @@ It is possible to have an algo pick lambda for us.
 
 # Regularization: Linear Regression
 
+In gradient descent, the update rule for theta_0 needs to be treated special -- just the same as normal gradient descent.
+
+For the other parameters theta_1..m, you add (lambda/m * theta_j) to the partial derivative of the cost function w.r.t. theta_j.
+
+So, the simplified update rule is:
+
+theta_j := [ theta_j * (1 - (alpha * lambda/m)) ] - alpha * (1/m) * [ sum i=1 to m of (h(x^(i)) - y^(i)) * x_j^(i) ]
+
+(1 - (alpha * lambda/m)) would be less than 1, so it will make theta_j slightly smaller for each iteration of gradient descent. This shrinks the parameter little by little
+
+## Normal equation regularization
+
+To minimize cost function J,
+
+theta = (X_transpose * X + lambda (matrix where diagonal is 1's but (0,0) is 0))^-1 * X_transpose * y
+
+When m <= n (example count <= feature count) then the matrix is non-invertible. However, if lambda > 0, the term will become invertible. So that is another way of doing this rather than pseudo-inverse (Octave: `pinv`).
+
+# Regularized Logistic Regression
+
+Same concept as for regularized linear regression. The update rule for all theta_j where j > 0:
+
+theta_j := theta_j - alpha * [ (1/m) * (sum i=1 to m (h(x^(i))-y^(i))x_j^(i) + ((lambda/m) * theta_j) ]
+
+The thing in the square brackets is the partial derivative of regularized J(theta) w.r.t. theta.
+
+Cosmetically looks the same but remember that h(x) = 1 / (1 + e^(-theta_transpose*x))
+
+## Advanced optimization methods using regularization
+
+Advanced optimization functions take the cost function as an input, so we just need to include a regularization term in that function.
