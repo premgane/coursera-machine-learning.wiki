@@ -65,7 +65,7 @@ You can create an OR gate and an AND gate using a single-layer neural network.
 
 The input layer is the bias unit, x_1, and x_2.
 
-# Examples and Intuitions
+# Examples and Intuitions 2
 
 You can compose neural networks together. AND, [ (NOT x_1) AND (NOT x_2) ], and OR can be composed to create the x_1 XNOR x_2 function in 2 layers.
 
