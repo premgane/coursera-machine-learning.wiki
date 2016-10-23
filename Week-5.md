@@ -41,3 +41,6 @@ In a training set of > 1 example, here's what you do. Use a capital Delta_ij^(l)
 Delta^(l) = Delta^(l) + delta^(l+1) * (a^(l))_transpose
 
 So, for each training example, do Forward Propagation using that example's x, then a Backprop to accumulate all the errors in all the layers for that example's y. Then, move on to the next example and so on. Eventually, you'll end up with a capital Delta^(l) for each layer that has accumulated all the errors of all the connections between that layer and the next.
+
+## Backpropagation Intuition
+
