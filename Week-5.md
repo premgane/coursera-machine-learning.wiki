@@ -42,6 +42,10 @@ Delta^(l) = Delta^(l) + delta^(l+1) * (a^(l))_transpose
 
 So, for each training example, do Forward Propagation using that example's x, then a Backprop to accumulate all the errors in all the layers for that example's y. Then, move on to the next example and so on. Eventually, you'll end up with a capital Delta^(l) for each layer that has accumulated all the errors of all the connections between that layer and the next.
 
+Finally, to get the partial derivative for layer l at edge i,j:
+
+D_ij^(l) = (1/m) * (Delta_ij^(l) + [lambda * theta_ij^(l)])
+
 ## Backpropagation Intuition
 
 The lowercase delta at a node is the sum of all the (delta * theta edge-weight) of all the edges that go out of the node.
