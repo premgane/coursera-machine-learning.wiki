@@ -107,3 +107,9 @@ These are the steps to train a NN:
 Make sure to use gradient checking to compare against the numerical estimate.
 
 J(theta) is non-convex in NN, so it's not guaranteed that you'll get to the global minimum. But it seems to get to at least a good local minimum.
+
+# Application of Neural Networks
+
+## Autonomous Driving
+
+3 NNs trained on frames of video from a dashcam. Each NN is given training data from a different kind of road: 1 lane vs 2 lanes. Then, while driving, pick the output (steering direction) from the NN with the most confidence in its output.
