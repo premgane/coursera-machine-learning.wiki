@@ -70,3 +70,11 @@ When you have a high bias (underfit), your J_cv will decrease as you add more tr
 
 When you have a high variance (overfit), J_train will increase as you add more training data, but not by much. J_cv will keep decreasing as you add more training data -- and it won't really flatten out. Insight: Your hypothesis is good at mimicking data, so training set size will greatly impact J_cv and J_test.
 
+## Deciding What to Do Next: Revisited
+
+- Getting more training examples: helps with the high-variance (overfitting) issue.
+- Trying a smaller set of features: helps with high-variance (overfitting).
+- Trying to add more features: helps with high bias (underfit).
+- Trying to add polynomial features: helps with high bias (underfit).
+- Decrease lambda: helps with high bias (underfit).
+- Increase lambda: helps with high variance (overfit).
