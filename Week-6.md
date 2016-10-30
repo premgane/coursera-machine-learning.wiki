@@ -88,3 +88,32 @@ Small neural network architecture: computationally cheaper. fewer parameters: mo
 Large NN: more expensive. more parameters: more prone to overfitting. But you can use regularization (larger lambda) to address overfitting.
 
 To pick the number of layers, use the J_cv with each architecture and pick the best one.
+
+# Building a Spam Classifier
+
+## Prioritizing What to Work On
+
+When building a spam classifier, one approach is to get a lot of training data to find the most commonly-occurring words. Then your feature vector will be 0s and 1s, each element representing whether that word appears in the test example.
+
+How to best spend your time for this?
+
+- Collect a lot of data
+- Find sophisticated features based on headers
+- Find sophisticated features based on message body. NLP basically.
+- Develop sophisticated algorithm to detect misspellings, which spam is more likely to have.
+
+You need to be methodical about brainstorming these kinds of approaches and picking one. Don't just use your instinct.
+
+You can use error analysis to pick an approach.
+
+## Error Analysis
+
+Start with a simple algorithm that you can implement within a day. Implement and test on your cross-validation data.
+
+Plot learning curves to figure out more data, more features, or whatever would be helpful. This prevents pre-mature optimization.
+
+Error analysis: manually look at cross-validation set data that your algorithm made errors on. See what you could use from those examples that would've made your algorithm classify it correctly.
+
+For example, look at the mis-classified emails. 2 things you can do from here:
+1. Categorize them based on what kind of spam it is. 
+1. Brainstorm features that would have helped with classification.
