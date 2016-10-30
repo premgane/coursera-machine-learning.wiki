@@ -34,6 +34,8 @@ When picking which model to use, look at the error rate of each model on the cro
 
 However, expect the error rate on the cross-validation set to be lower than the error on the test set. This is because we're fitting d to the cross-validation set.
 
+# Bias vs. Variance
+
 ## Diagnosing Bias vs. Variance
 
 - High bias: underfitting
