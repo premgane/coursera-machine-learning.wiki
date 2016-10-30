@@ -115,5 +115,49 @@ Plot learning curves to figure out more data, more features, or whatever would b
 Error analysis: manually look at cross-validation set data that your algorithm made errors on. See what you could use from those examples that would've made your algorithm classify it correctly.
 
 For example, look at the mis-classified emails. 2 things you can do from here:
+
 1. Categorize them based on what kind of spam it is. 
 1. Brainstorm features that would have helped with classification.
+
+An important thing to do is to use numerical evaluation. This will allow you to move away from using your intuition. Look at accuracy, precision, or recall, or something else. Example: run your algorithm with and without stemming, and pick which approach to use.
+
+# Handling Skewed Data
+
+## Error Metrics for Skewed Classes
+
+When you have a lot more examples from one class than from another class, you have skewed classes. Accuracy isn't enough to tell you which model is the best. This is because just classifying y = 0 for all inputs may give you a tiny error rate -- there may be just a few y = 1 examples in the training and test set.
+
+You can use precision and recall to overcome the fact that accuracy becomes a poor measure in the skewed classes case.
+
+Precision (local to just our predictions): True positives / Predicted positives
+
+Recall (global to the whole population): True positives / Actual positives
+
+## Trading Off Precision and Recall
+
+Higher precision => Lower recall
+
+Lower precision => Higher recall
+
+How do we compare different pairs of precision/recall numbers? Average of the two is a poor indicator. Use F_1 score (F-score).
+
+F-Score = 2 * (P*R)/(P+R)
+
+This gives you a single number between 0 and 1.
+
+For F-score to be large, both P and R needs to be large.
+
+# Using Large Data Sets
+
+## Data for Machine Learning
+
+Conjecture: Despite algorithm, having more data will always be better.
+
+### Large data rationale 
+
+Assume a feature vector x has sufficient information to predict y accurately. (Useful test: given the input x, can a human expert confidently predict y?)
+
+Use a learning algorithm with many parameters: unlikely to underfit.
+Use a large training set: unlikely to overfit.
+
+This way, (given a good set of features) you can guarantee good results with a large training set. Of course, if your features are bad, the training set size wouldn't matter as much.
