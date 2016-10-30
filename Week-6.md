@@ -57,3 +57,16 @@ Start with a range of values for lambda. E.g., 0, 0.1, 0.2, ..., 10. Minimize yo
 Large lambda (underfit): high J_train, high J_cv
 
 Small lambda (overfit): low J_train, high J_cv
+
+## Learning Curves
+
+Deliberately limit the size of the training set more and more to find the J_train for each training set size.
+
+When the training set size is small, training error will be small. E.g., with just 2 data points, of course you'll find a good hypothesis to fit both those points. But as you have more points, your hypothesis will fit the data well on average, but the error will be larger.
+
+However, J_cv will decrease as you increase the number of training examples because the hypothesis fits the real world better.
+
+When you have a high bias (underfit), your J_cv will decrease as you add more training examples, but not by much. Your J_train will be really high almost the whole time, though, because the hypothesis isn't good enough to fit the training set. Insight: when you have underfitting (high bias), a bigger training set won't help!
+
+When you have a high variance (overfit), J_train will increase as you add more training data, but not by much. J_cv will keep decreasing as you add more training data -- and it won't really flatten out. Insight: Your hypothesis is good at mimicking data, so training set size will greatly impact J_cv and J_test.
+
