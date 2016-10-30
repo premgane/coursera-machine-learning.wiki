@@ -78,3 +78,11 @@ When you have a high variance (overfit), J_train will increase as you add more t
 - Trying to add polynomial features: helps with high bias (underfit).
 - Decrease lambda: helps with high bias (underfit).
 - Increase lambda: helps with high variance (overfit).
+
+### Neural networks
+
+Small neural network architecture: computationally cheaper. fewer parameters: more prone to underfitting.
+
+Large NN: more expensive. more parameters: more prone to overfitting. But you can use regularization (larger lambda) to address overfitting.
+
+To pick the number of layers, use the J_cv with each architecture and pick the best one.
