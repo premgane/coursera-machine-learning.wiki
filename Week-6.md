@@ -45,3 +45,15 @@ J_crossvalidation will decrease for a while, then increase as you increase d. So
 
 So, when you're underfitting (high bias), your d is too low, so your J_train and J_cv are both high.
 When you're overfitting (high variance), your d is too high, so your J_cv will be high but your J_train will be low.
+
+## Regularization and Bias/Variance
+
+When you have a lambda too large, you'll underfit because your hypothesis will have high bias (almost a straight horizontal line). You'll underfit.
+
+When lambda is too small, overfitting because the curves of the hypothesis are too extreme and tries to fit every training example.
+
+Start with a range of values for lambda. E.g., 0, 0.1, 0.2, ..., 10. Minimize your cost function for each of these lambda values. You'll end up with a bunch of theta vectors. Then, pick the lambda that gives the lowest error on the cross-validation set (J_cv). After you pick lambda, you finally get to find out the test error by finding the cost with the test set.
+
+Large lambda (underfit): high J_train, high J_cv
+
+Small lambda (overfit): low J_train, high J_cv
