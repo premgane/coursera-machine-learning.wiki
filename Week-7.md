@@ -23,6 +23,18 @@ where C is equivalent to 1/lambda: a bigger C is a smaller effect of the regular
 
 SVM's hypothesis doesn't give a real number, just a prediction of value 0 or 1.
 
+## Large Margin Intuition
+
+An SVM is a Large Margin Classifier.
+
+If y = 1, we want theta_transpose * x >= 1, not just >= 0. 
+
+Vice versa with y = 0 and theta_transpose * x <= 1. 
+
+Don't just motivate the training algorithm to pick a good enough value, but actually a value that makes a more robust hypothesis. This ensures that the hypothesis (decision boundary) has a large distance (margin) between the decision boundary and the closest training examples on either side.
+
+But slightly more nuanced: how to deal with a single outlier. What do you value more: fitting to the outlier, or having a large margin? When C is very large (smaller effect of regularization), we'd be more sensitive to the outlier and more likely to overfit. When C is smaller, we value large margin more than fitting to outliers.
+
 # Kernels
 
 # SVMs in Practice
