@@ -19,7 +19,7 @@ we use:
 
 CA + B
 
-where C is equivalent to 1/lambda: a bigger C is a smaller effect of the regularization term. This is just by convention.
+where C is equivalent to 1/lambda: a bigger C is a smaller effect of the regularization term. This is just by convention. Basically, a bigger C means more likely to overfit.
 
 SVM's hypothesis doesn't give a real number, just a prediction of value 0 or 1.
 
@@ -34,6 +34,24 @@ Vice versa with y = 0 and theta_transpose * x <= 1.
 Don't just motivate the training algorithm to pick a good enough value, but actually a value that makes a more robust hypothesis. This ensures that the hypothesis (decision boundary) has a large distance (margin) between the decision boundary and the closest training examples on either side.
 
 But slightly more nuanced: how to deal with a single outlier. What do you value more: fitting to the outlier, or having a large margin? When C is very large (smaller effect of regularization), we'd be more sensitive to the outlier and more likely to overfit. When C is smaller, we value large margin more than fitting to outliers.
+
+## Math Behind Large Margin Classification
+
+Background Info 1: An inner product of vector u and vector v is u_transpose * v. Geometrically, this is length of projection of v onto u, muliplied by the length of u. p can be negative -- this happens when you'd have to flip v to project it onto u.
+
+Background Info 2: The decision boundary is perpendicular to the parameter vector theta.
+
+The optimization function of an SVM is minimizing the square length of the parameter vector theta.
+
+min_theta of (1/2) * sum from j=1 to n of theta_j^2
+
+This is equal to (1/2) * `length(theta)`^2.
+
+And, the two constraints on the optimization function are such that the projection p of example vectors onto the theta vector times `length(theta)` are as long as possible. To summarize: minimize theta vector length, maximize the projections' lengths times `length(theta)`.
+
+If the margins were small, the length of x vectors projected onto theta would be very short (proven geometrically using Background Info 2). This means that `length(theta)` would have to be large to compensate and get the result of maximizing `length(theta) * length(p)`. Because of the constraints, this decision boundary is less likely to be chosen.
+
+The length of the margin is the length of the projection `p` of examples x onto theta vector.
 
 # Kernels
 
