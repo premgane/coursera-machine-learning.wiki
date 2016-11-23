@@ -55,4 +55,12 @@ The length of the margin is the length of the projection `p` of examples x onto 
 
 # Kernels
 
+Adapt SVM to come up with non-linear decision boundaries.
+
+## Kernels I
+
+One way to do non-linear decision boundaries is to use polynomial features. But this becomes computationally expensive because if you have a lot of regular ol' features, turning them into polynomial features by multiplying them with each other will give you way too many features. How do you pick the features that would be most effective?
+
+We'd use kernels.
+
 # SVMs in Practice
