@@ -63,4 +63,20 @@ One way to do non-linear decision boundaries is to use polynomial features. But 
 
 We'd use kernels.
 
+l^(1), l^(2), and l^(3) are randomly chosen points (x1, x2). These are landmark points.
+
+Given x, f_1 (feature 1) is the similarity(x, l^(1)). Same with f_2 and f_3 ==> both are similarity between x and our chosen landmark points. We'll use this similarity:
+
+exp(- ||x - l^(1)||^2 / 2sigma^2)
+
+The ||n|| notation is Euclidean distance.
+
+This similarity function is called a kernel function. This specific one is the Gaussian kernel. Another notation for kernel is k(x, l^(i)).
+
+Let's say x is close to the landmark. The numerator would be close to 0. exp(- 0) =~ 1.
+
+If x is far from the landmark, k(x, l^(n)) would be =~ 0.
+
+Let's talk about sigma^2. This is a parameter to the Gaussian kernel. If you decrease it, the similarity falls away quickly as x moves away from the landmark. If you increase it, the similarity decreases slowly as x moves further away.
+
 # SVMs in Practice
