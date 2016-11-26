@@ -139,4 +139,4 @@ Supervised learning speedup: get new training set by running PCA on training set
 
 Don't use PCA to prevent overfitting. Use regularization instead. Reasoning: regularization knows what the y-values are, so it's less likely to throw away important information.
 
-Another thing: only use PCA if the original data is infeasible to train on or compute.
+Another thing: first do whatever it was you were going to do without PCA. If it fails, then try PCA. Don't make it part of the pipeline if you don't have to.
