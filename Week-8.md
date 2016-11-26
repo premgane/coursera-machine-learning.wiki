@@ -101,8 +101,42 @@ Do mean normalization and feature scaling.
 To reduce data from n-dim to k-dimensions:
 
 1. Compute covariance matrix, called Sigma. (nxn matrix where n is the number of vectors)
-1. Comput eigenvectors of matrix Sigma. In Octave, it's `[U,S,V] = svd(Sigma);` which stands for Singular Value Decomposition.
+1. Compute eigenvectors of matrix Sigma. In Octave, it's `[U,S,V] = svd(Sigma);` which stands for Singular Value Decomposition.
 
 The result `U` is an nxn matrix, and take the first k columns to get the projection of the data down to k dimensions. Then, to get the point z^(i) in the k-dimensional subspace, multiple U_reduced_transpose [kxn, after the transpose] * x^(i) [nx1 vector].
 
 # Applying PCA
+
+## Reconstruction from compressed representation
+
+You can blow up compressed points from k dimensions back up to the original n dimensions.
+
+Take the U_reduce (the first k columns of the result of Singular Value Decomposition) and multiply it by the k-dimensional z^(i) vector:
+
+x^(i)_approx = U_reduce * z^(i)
+
+## Choosing the number of principal components (k dimensions)
+
+PCA tries to minimize both avg square projection error (distance to k-dimensional projection subspace), and total variation in the data (distance to origin of all data points).
+
+Typically, choose k to be the smallest value so that Square_projection_error / Variation_in_data <= 0.01. This means 99% of variance is retained. Usually many features are highly correlated, so you might get rid of a lot of dimensions by retaining 95% - 99% of variance.
+
+When you do Singular Value Decomposition, you get `[U,S,V]` as the result. You can use S to compute at which dimension that 99% of variance is retained.
+
+S is a diagonal matrix, so it only has non-zero values in the diagonal. Do this:
+
+For given k:
+
+1 - ((sum of i=1:k of S_ii) / (sum of i=1:n of S_ii)) <= 0.01
+
+Now you can try k = {1,2,...,n-1} to see the smallest k at which 99% of variance is retained.
+
+## Advice for applying PCA
+
+Supervised learning speedup: get new training set by running PCA on training set. The resulting lower-dimensional training set can be used to train a model. Then, run the same mapping on the test example before trying to predict its label or y-value whatever.
+
+### Bad uses of PCA
+
+Don't use PCA to prevent overfitting. Use regularization instead. Reasoning: regularization knows what the y-values are, so it's less likely to throw away important information.
+
+Another thing: only use PCA if the original data is infeasible to train on or compute.
