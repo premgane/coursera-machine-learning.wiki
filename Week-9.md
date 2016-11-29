@@ -173,6 +173,12 @@ This approach is difficult because we have to know a priori the feature vectors 
 
 # Collaborative Filtering
 
+Figure out what the content-based feature vector of each movie should be, given users' preferences in general and their star ratings for this movie in particular.
 
+Given theta^(1),...,theta^(n_u) to learn x^(i).
+
+Minimize the squared error of the difference between the movie's real star rating for the movie vs. the rating our hypothesis function described by x^(i) would give, if fed the user's preferences.
+
+We might not know x^(1),...,x^(n_m) at the beginning. So we can bootstrap it by guessing all the theta vectors, then estimate all the x vectors, then use that to estimate all the theta vectors, ...
 
 # Low Rank Matrix Factorization
