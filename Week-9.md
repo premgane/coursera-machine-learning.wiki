@@ -131,6 +131,48 @@ Single-variable Gaussian is just a special case of the multi-variate Gaussian th
 
 # Predicting Movie Ratings
 
+## Recommender systems: problem formulation
+
+Common use of ML in the industry, but not much interest in academia.
+
+Selecting features is a big problem in ML. In recommender systems, you can learn the features automatically.
+
+n_u = number of users
+
+n_m = number of movies
+
+r(i,j) = 1 if user j has rated movie i
+
+y^(i,j) = 0-5 star rating given by user j to movie i (defined only if r(i,j) = 1)
+
+Come up with learning algorithm that can fill in missing values of a table of star-ratings where the rows are movies and columns are users.
+
+## Content-based recommendations
+
+Predict how each user would rate a movie they haven't seen yet.
+
+One way to do it: have a feature vector for each movie. 
+
+E.g., "romantic comedy-ness of movie", "action movie-ness of movie" would be the 2 features of each movie, with value in interval [0,1]. 
+
+Let's say n is the number of features.
+
+For each user j, learn a parameter theta^(j) with 3 dimensions. Predict user j as rating movie i with (theta^(j))_transpose * x^(i). Basically, each user has their own linear regression function associated with them, with unique weights.
+
+Let's say m^(j) = number of movies rated by user j.
+
+We need to learn theta^(j). We need to use this optimization objective per user:
+
+min of theta^(j) of 1/2 sum over i : r(i,j)=1 of [the result of the hypothesis minus the actual result]^2 + (lambda/2) * sum over k=1 to n of theta_k^(j) ^ 2
+
+Then, sum the value of this over all the users. So both terms in the optimization objective above have double-summation.
+
+Then, we can derive the gradient descent update rule, and we have a regularization term when k != 0.
+
+This approach is difficult because we have to know a priori the feature vectors for the movies' contents. So it's often not feasible.
+
 # Collaborative Filtering
+
+
 
 # Low Rank Matrix Factorization
