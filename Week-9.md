@@ -196,3 +196,35 @@ Here's the full collaborative filtering algorithm:
 3. For a user with parameters theta_j and a movie with (learned) features x^(i), predict a star rating of (theta_j)_transpose * x^(i).
 
 # Low Rank Matrix Factorization
+
+This is a vectorization of the collaborative filtering algorithm.
+
+First, take all the users and all their ratings (including undefined values wherever r(i,j) = 0). Call it matrix Y, where rows are movies and columns are users. So, n_m rows and n_u columns.
+
+X = a matrix of all the movies' feature vectors. Each row is a movie.
+
+Theta = all the users' parameters about their preferences. Each row is a user.
+
+Y = X * Theta_transpose
+
+Getting X and Theta given Y is called Low-Rank Matrix Factorization.
+
+We can learn related movies given Y, by the way. For each movie i, we have learned a feature vector x^(i). If we can find another movie j, where distance between their feature vectors is small, then their content is similar.
+
+## Implementation detail: Mean normalization
+
+Let's say we add a new user to the matrix Y (so a new column). How do we initialize their theta vector? If it's all 0, then we're predicting they'll rate all movies as 0.
+
+### Mean normalization
+
+Get the average rating for a movie, then subtract the mean from the rating each movie got from each user. So, you're ending up with just how much each user's rating of each movie is different from the mean (sometimes positive, sometimes negative). Leave the undefined value alone if r(i,j) = 0. Then, run collaborative filtering.
+
+The vector of all the movies' means is mu.
+
+For user j on movie i, to get the actual star rating, predict (theta^(j)_transpose * x^(i) + mu_i
+
+Then, whenever we have a new user, we can initialize their theta vector to all zeros. This way, when we predict, we'll add mu back in, and we'll end up with predicting this user will rate all the movies what their average rating already is.
+
+Same idea with adding a movie that has no ratings yet.
+
+The reason why we don't do the usual method of feature scaling (dividing by the range) is because the star ratings are all on a similar scale anyway.
