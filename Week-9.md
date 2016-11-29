@@ -177,8 +177,22 @@ Figure out what the content-based feature vector of each movie should be, given 
 
 Given theta^(1),...,theta^(n_u) to learn x^(i).
 
-Minimize the squared error of the difference between the movie's real star rating for the movie vs. the rating our hypothesis function described by x^(i) would give, if fed the user's preferences.
+Minimize the squared error of the difference between the movie's real star rating for the movie vs. the rating our hypothesis function described by x^(i) would give, if fed the user's preferences. Minimize the sum of this over all the movies.
 
 We might not know x^(1),...,x^(n_m) at the beginning. So we can bootstrap it by guessing all the theta vectors, then estimate all the x vectors, then use that to estimate all the theta vectors, ...
+
+## Collaborative Filtering Algorithm
+
+There's a more efficient algorithm where we don't need to go back and forth between optimizing the x vectors and the theta vectors.
+
+We can put both optimization objectives into one formula. Sum over all (i,j) where r(i,j) = 1.
+
+We're going to get rid of the bias terms x_0 and theta_0. If the algorithm wants, it can learn a feature that's always = 1. So we'll just regularize all the parameters, so no longer need a special case where it's the 0th feature.
+
+Here's the full collaborative filtering algorithm:
+
+1. For symmetry-breaking (like in NNs), initialize all the x vectors and all the theta vectors to small random values.
+1. Minimize J(x^(1),...,x^(n_m),theta^(1),...,theta^(n_u)) using gradient descent (or an advanced optimization algorithm).
+3. For a user with parameters theta_j and a movie with (learned) features x^(i), predict a star rating of (theta_j)_transpose * x^(i).
 
 # Low Rank Matrix Factorization
