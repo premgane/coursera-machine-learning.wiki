@@ -70,3 +70,63 @@ Map-reduce is important whenever you need to do a sum over the whole training se
 Not necessary to use multiple machines, can use multi-core machines too. If you have a parellelizable numerical linear algebra library and a vectorized implementation of your learning algorithm, you may not even need map-reduce on a multi-core machine.
 
 In NNs, each map-reduce machine would do 1/n of the forward-prop and back-prop and you'd add it up to find the gradient.
+
+# Photo OCR
+
+We'll use a real-world ML application to demonstrate some concepts.
+
+## Problem description and pipeline
+
+Problem: detect whether and where there's text in the given photo (not a document). Then, read the text.
+
+1. Text detection: draw rectangle around text region
+1. Character segmentation
+1. Character classification: what is each character?
+
+This is called a ML pipeline: breaking down a problem into smaller ML sub-problems.
+
+## Sliding windows
+
+Let's talk about a simpler problem: pedestrian detection. This is easier because the ratio of the height to width of the region of a photo containing a pedestrian is usually constant. For text, this is not constant: string length, font size, etc.
+
+Supervised learning: given a rectangular photo, predict whether it contains a pedestrian.
+
+We can feed a sliding window of pixels to the classifier (step size / stride pixels over) and get any regions with pedestrians. Then, make the window bigger (a larger patch of pixels) -- then, classify all the patches of pixels with this window size.
+
+Back to the OCR case. Train a classifier that takes a patch of pixels and determines whether it contains text. Feed sliding windows from the given photo into the classifier. Generate a heat map of probabilities of each patch containing text.
+
+Then, apply an expansion to make the size of the hot patches bigger. You'll get bigger hot patches in some places, and you can eliminate regions where the height is taller than the width (probably not text). Then, the regions that are left probably contain text.
+
+Within each region, to do character segmentation, use a character-recognizing classifier. Then, use sliding windows again to classify each patch, but no need to move the window vertically.
+
+For each character, use a multi-class classifier to determine what character is in it.
+
+## Getting lots of data and artificial data
+
+Low-bias learning algorithm + large amounts of data == good results. To get large datasets, we can use artificial data syntehsis.
+
+For photo OCR, for more training examples for character recognition, pick a random font and a random background image (plus some blurring, affine transformations, etc) and generate a photo of a character. Create a ton of data easily like this, but you need to make sure the synthesized data is good.
+
+You can also take real training data and apply some distortions to the photo to get more photos. For audio, you could take a clean recording training example add more background sounds to stimulate noisy environments.
+
+Make sure the visual/audio noise you use is representative of what you expect to see in the test set. Random, meaningless noise won't help.
+
+Make sure you know whether more training examples would help by using learning curves. E.g., keep increasing the number of features / number of hidden units in the neural network until you have a low-bias classifier.
+
+Generating synthetic data sometimes may be more difficult than getting real data. Make sure to think hard before generating synthetic data; maybe you (or crowdsourcing) can collect / label enough data in a shorter amount of time than it takes to create a data synthesizer.
+
+## Ceiling analysis: what part of the pipeline to work on next
+
+In a pipeline, for each module, simulate what would happen if you had 100% accuracy (or some other 1-number summary of the system). How much boost do you get over the current performance of the whole system?
+
+Example:
+
+In a pipeline of A -> B -> C, what would happen if A were perfect? Accuracy goes up by 10%.
+
+If A and B were perfect, accuracy only goes up by 0.5% compared to when only A were perfect.
+
+If A, B, and C were perfect, accuracy goes up by 35% (to obviously get 100% accuracy of overall system).
+
+So focus on improving C first because we get the biggest boost there.
+
+# Conclusion
