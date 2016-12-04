@@ -130,3 +130,10 @@ If A, B, and C were perfect, accuracy goes up by 35% (to obviously get 100% accu
 So focus on improving C first because we get the biggest boost there.
 
 # Conclusion
+
+Main topics:
+
+1. Supervised learning: lin reg, log reg, nn, SVMs
+1. Unsupervised learning: k-means, PCA, anomaly detection
+1. Special topics: recommendations, large scale ML
+1. Advice on building a ML system: bias/variance, regularization, deciding what to work on next: [eval of learning algos, learning curves, error analysis, ceiling analysis]
